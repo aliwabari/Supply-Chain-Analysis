@@ -1,122 +1,39 @@
 # Supply Chain Analytics Dashboard
 
-## Project Overview
+A Power BI case study built around the DataCo Supply Chain dataset. The report brings sales, delivery performance, and product/market profitability into three pages so the same dataset can be viewed from both commercial and logistics perspectives.
 
-This project presents a Supply Chain Analytics Dashboard developed in Power BI using the DataCo Supply Chain dataset. The goal was to transform raw operational data into meaningful business insights through data modeling, KPI development, and interactive visualizations.
+## Questions explored
 
-The solution was designed to support both strategic and operational decision-making by providing visibility into sales performance, logistics efficiency, and product profitability.
+- How do orders, sales, profit, margin, and late delivery change over time?
+- Which markets and product categories account for the largest shares of sales and profit?
+- How do shipping modes and destinations compare on delivery performance?
 
----
+## Report pages
 
-## Tools Used
+| Page | Focus |
+| --- | --- |
+| Executive Overview | Orders, sales, profit, margin, late delivery, time trends, and market contribution. |
+| Logistics Performance | Late/on-time delivery, shipping days, modes, country, and delivery status. |
+| Product & Market Analysis | Category and market profitability, including average profit per order. |
 
-* Power BI
-* Power Query
-* DAX
-* Excel
-* Star Schema Data Modeling
+The report documentation describes a `FactSupplyChain` fact table and `DimDate`, `DimCategory`, and `DimMarket` dimensions. Review the relationships and DAX definitions in the PBIX before reusing any measure.
 
----
+## Explore the report
 
-## Data Modeling
+1. Download [Dashboard_Supply_chain.pbix](Dashboard_Supply_chain.pbix) and open it in Power BI Desktop.
+2. Review the three report pages and use their slicers to compare periods, markets, and delivery categories.
+3. The repository includes [the original named dataset](data/DataCoSupplyChainDataset.csv) and [a phase-one CSV](data/DataCoSupplyChainDataset_phase1.csv). If refresh asks for a local file path, update the Power Query source to the location of the CSVs on your machine.
 
-A Star Schema model was implemented to improve performance and simplify analysis.
+## Preview
 
-### Fact Table
+The repository contains three dashboard captures: [view 1](Screenshot%202026-06-08%20022110.png), [view 2](Screenshot%202026-06-08%20022130.png), and [view 3](Screenshot%202026-06-08%20022149.png).
 
-* FactSupplyChain
+## Analytical cautions
 
-### Dimension Tables
+- Compare shipping modes using a **late-delivery rate** as well as the number of late orders; raw counts depend on the number of orders handled.
+- Validate what constitutes an order, how profit is calculated, and whether delivery status and late-delivery flags agree before treating a chart as a business conclusion.
+- The repository labels the source as DataCo, but does not yet include an original download URL, license, or field-level data dictionary. Add those details when verified.
 
-* DimDate
-* DimCategory
-* DimMarket
+## Tools and files
 
----
-
-## Dashboard Pages
-
-### 1. Executive Overview
-
-Provides a high-level view of business performance through:
-
-* Total Orders
-* Total Sales
-* Total Profit
-* Profit Margin %
-* Late Delivery %
-
-Key analyses include:
-
-* Sales Trend Over Time
-* Top Product Categories by Sales
-* Sales by Country
-* Market Contribution to Total Sales
-
----
-
-### 2. Logistics Performance
-
-Focuses on delivery efficiency and operational performance.
-
-Key KPIs:
-
-* Late Delivery %
-* On-Time Delivery %
-* Average Shipping Days
-
-Key analyses include:
-
-* Average Shipping Days by Shipping Mode
-* Late Orders by Country
-* Delivery Status Distribution
-* Late Delivery Rate by Shipping Mode
-
----
-
-### 3. Product & Market Analysis
-
-Focuses on profitability across products and markets.
-
-Key KPIs:
-
-* Average Profit per Order
-* Profitable Categories
-* Top Category Profit
-
-Key analyses include:
-
-* Total Profit by Category
-* Total Profit by Country
-* Total Profit by Market
-* Sales by Delivery Status
-
----
-
-## Key Insights
-
-* A small number of product categories generate a significant share of total profit.
-* Certain countries contribute disproportionately to overall profitability.
-* Standard shipping shows a higher concentration of late deliveries compared to other shipping methods.
-* Market performance varies considerably across regions, highlighting opportunities for targeted growth strategies.
-
----
-
-## Skills Demonstrated
-
-* Data Cleaning and Transformation
-* Data Modeling
-* DAX Measures and KPIs
-* Business Analysis
-* Supply Chain Analytics
-* Dashboard Design
-* Data Storytelling
-
----
-
-## Author
-
-Ali
-
-Power BI | Data Analytics | Business Intelligence
-"# Supply-Chain-Analysis" 
+Power BI Desktop, Power Query, and DAX. The PBIX is the interactive report; `data/` contains CSV inputs; the PNG files show report views.
