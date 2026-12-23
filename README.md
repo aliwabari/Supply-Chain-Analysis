@@ -39,11 +39,15 @@ The report documentation describes a `FactSupplyChain` fact table and `DimDate`,
 
 Late delivery is 54% to 55% in every market, but it differs sharply by shipping mode: First Class 95.3%, Second Class 76.7%, Same Day 46.1%, Standard Class 38.1%.
 
-**Correction:** the first version of the report showed 181K orders and a 24% late rate. It counted order lines as orders, and `shipping delay flag` marks orders that arrived *early*. The corrected measures are in [dax/corrected_measures.dax](dax/corrected_measures.dax). The PBIX and the captures dated 2026-06-08 still show the first version.
+**Correction:** the first version of the report showed 181K orders and a 24% late rate. It counted order lines as orders, and `shipping delay flag` marks orders that arrived *early*. The corrected measures are in [dax/corrected_measures.dax](dax/corrected_measures.dax). The PBIX and the captures below use the corrected measures.
 
 ## Preview
 
-The repository contains three dashboard captures: [view 1](Screenshot%202026-06-08%20022110.png), [view 2](Screenshot%202026-06-08%20022130.png), and [view 3](Screenshot%202026-06-08%20022149.png).
+![Executive Overview](screenshots/executive-overview.jpg)
+
+![Logistics Performance](screenshots/logistics-performance.jpg)
+
+![Product & Market Analysis](screenshots/product-market-analysis.jpg)
 
 ## Analytical cautions
 
@@ -54,4 +58,4 @@ The repository contains three dashboard captures: [view 1](Screenshot%202026-06-
 
 ## Tools and files
 
-Power BI Desktop, Power Query, and DAX. The PBIX is the interactive report; `data/` contains CSV inputs; `dax/` contains the corrected measures; `scripts/` contains the figure check; the PNG files show report views.
+Power BI Desktop, Power Query, and DAX. The PBIX is the interactive report; `data/` contains CSV inputs; `dax/` contains the corrected measures; `scripts/` contains the figure check; `screenshots/` shows the three report pages.
