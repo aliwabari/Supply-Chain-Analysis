@@ -1,0 +1,32 @@
+-- Table: FactSupplyChain
+-- One order can have several lines. In the source data every order has its own
+-- order timestamp (65,752 orders, 65,752 timestamps), so the timestamp counts orders.
+Count of Orders =
+DISTINCTCOUNT ( FactSupplyChain[order date] )
+
+-- [shipping delay flag] is 1 when an order arrives EARLY, so it is not used here.
+Late Orders =
+CALCULATE (
+    [Count of Orders],
+    KEEPFILTERS ( FactSupplyChain[Delivery Status] = "Late delivery" )
+)
+
+Late Delivery % =
+DIVIDE ( [Late Orders], [Count of Orders] )
+
+-- Canceled orders count as neither late nor on time.
+On Time Delivery % =
+DIVIDE (
+    CALCULATE (
+        [Count of Orders],
+        KEEPFILTERS ( FactSupplyChain[Delivery Status] IN { "Shipping on time", "Advance shipping" } )
+    ),
+    [Count of Orders]
+)
+
+-- Positive = later than scheduled.
+Avg Shipping Delay =
+AVERAGEX (
+    FactSupplyChain,
+    FactSupplyChain[Real Days for shipping] - FactSupplyChain[Scheduled Days for shipment]
+)
